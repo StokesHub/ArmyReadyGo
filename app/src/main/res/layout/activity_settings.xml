@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/arg_bg_dark"
+            android:fillViewport="true">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="@string/title_settings"
+                android:textColor="@color/arg_emerald"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="monospace"
+                android:text="DATE OF BIRTH (YYYY-MM-DD)"
+                android:textColor="@color/arg_text_secondary"
+                android:textSize="11sp" />
+
+        <EditText
+                android:id="@+id/etBirthDate"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@color/arg_surface"
+                android:fontFamily="monospace"
+                android:hint="1980-11-20"
+                android:inputType="text"
+                android:padding="12dp"
+                android:textColor="@color/arg_text_primary"
+                android:textColorHint="@color/arg_text_secondary" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="monospace"
+                android:text="SEX (MALE / FEMALE)"
+                android:textColor="@color/arg_text_secondary"
+                android:textSize="11sp" />
+
+        <EditText
+                android:id="@+id/etSex"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@color/arg_surface"
+                android:fontFamily="monospace"
+                android:hint="MALE"
+                android:inputType="textCapCharacters"
+                android:padding="12dp"
+                android:textColor="@color/arg_text_primary"
+                android:textColorHint="@color/arg_text_secondary" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="monospace"
+                android:text="AFT STANDARD (GENERAL_300 / COMBAT_350)"
+                android:textColor="@color/arg_text_secondary"
+                android:textSize="11sp" />
+
+        <EditText
+                android:id="@+id/etStandardType"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@color/arg_surface"
+                android:fontFamily="monospace"
+                android:hint="GENERAL_300"
+                android:inputType="textCapCharacters"
+                android:padding="12dp"
+                android:textColor="@color/arg_text_primary"
+                android:textColorHint="@color/arg_text_secondary" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="monospace"
+                android:text="ACTIVE WORKOUT PLAN ID"
+                android:textColor="@color/arg_text_secondary"
+                android:textSize="11sp" />
+
+        <EditText
+                android:id="@+id/etActivePlanId"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@color/arg_surface"
+                android:fontFamily="monospace"
+                android:hint="couch_to_2k"
+                android:inputType="text"
+                android:padding="12dp"
+                android:textColor="@color/arg_text_primary"
+                android:textColorHint="@color/arg_text_secondary" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="monospace"
+                android:text="VOICE COACH PERSONA"
+                android:textColor="@color/arg_text_secondary"
+                android:textSize="11sp" />
+
+        <Spinner
+                android:id="@+id/spinnerCoachPersona"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@color/arg_surface"
+                android:padding="8dp" />
+
+        <CheckBox
+                android:id="@+id/cbAudioCoachEnabled"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="monospace"
+                android:text="Enable Voice Coach Audio"
+                android:textColor="@color/arg_text_primary" />
+
+        <Button
+                android:id="@+id/btnSaveSettings"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/arg_emerald"
+                android:fontFamily="monospace"
+                android:text="@string/btn_save_settings"
+                android:textColor="@color/arg_bg_dark"
+                android:textStyle="bold" />
+
+        <TextView
+                android:id="@+id/tvSettingsStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="monospace"
+                android:textColor="@color/arg_emerald"
+                android:textSize="13sp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,21 @@
+{
+  "event": "TWO_MILE_RUN",
+  "scoringStandard": "GENERAL_300_AND_COMBAT_350",
+  "passingScore": 60,
+  "ageBrackets": [
+    {
+      "minAge": 42,
+      "maxAge": 46,
+      "passingSeconds": 1368,
+      "passingPaceMinPerMile": 11.4,
+      "description": "Target bracket for 46-year-old veteran (born Nov 20, 1980)",
+      "pointsTable": [
+        { "points": 100, "maxSeconds": 830, "paceMinPerMile": 6.91 },
+        { "points": 90, "maxSeconds": 920, "paceMinPerMile": 7.66 },
+        { "points": 80, "maxSeconds": 1010, "paceMinPerMile": 8.41 },
+        { "points": 70, "maxSeconds": 1100, "paceMinPerMile": 9.16 },
+        { "points": 60, "maxSeconds": 1368, "paceMinPerMile": 11.4 }
+      ]
+    }
+  ]
+}

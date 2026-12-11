@@ -1,0 +1,50 @@
+{
+  "planId": "couch_to_2k",
+  "title": "Couch-to-2K Foundation (Week 1)",
+  "description": "Foundational walk/trot progression designed for Army Fitness Test preparation.",
+  "targetDistanceMeters": 2000.0,
+  "blocks": [
+    {
+      "blockType": "WARMUP",
+      "durationSeconds": 300,
+      "targetPaceMinPerMile": 15.0,
+      "description": "Dynamic warm-up walk and light mobility."
+    },
+    {
+      "blockType": "WALK_REST",
+      "durationSeconds": 180,
+      "targetPaceMinPerMile": 16.0,
+      "description": "Brisk recovery walk."
+    },
+    {
+      "blockType": "TROT",
+      "durationSeconds": 120,
+      "targetPaceMinPerMile": 12.5,
+      "description": "Easy sustainable trot / jog."
+    },
+    {
+      "blockType": "WALK_REST",
+      "durationSeconds": 180,
+      "targetPaceMinPerMile": 16.0,
+      "description": "Brisk recovery walk."
+    },
+    {
+      "blockType": "TROT",
+      "durationSeconds": 120,
+      "targetPaceMinPerMile": 12.5,
+      "description": "Easy sustainable trot / jog."
+    },
+    {
+      "blockType": "WALK_REST",
+      "durationSeconds": 180,
+      "targetPaceMinPerMile": 16.0,
+      "description": "Brisk recovery walk."
+    },
+    {
+      "blockType": "COOLDOWN",
+      "durationSeconds": 300,
+      "targetPaceMinPerMile": 15.0,
+      "description": "Cool-down walk and stretch."
+    }
+  ]
+}

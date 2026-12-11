@@ -1,0 +1,3576 @@
+================================================================================
+PROJECT BUNDLE: ArmyReadyGo
+Generated   : 2026-12-10 20:31:45 -05:00
+Project Root: C:\Users\stokesr\Desktop\java-project
+================================================================================
+
+--- ENVIRONMENT SNAPSHOT ---
+Current Location: C:\Users\stokesr\Desktop
+JAVA_HOME       : 
+GRADLE_USER_HOME: 
+PATH java       : <not found or error>
+
+--- DIRECTORY & FILE TREE (EXCLUDING BUILD/CACHE/IDE DIRS) ---
+  agp-resolve.log (9.9 KB)
+  app\build.gradle.kts (1 KB)
+  app\src\main\AndroidManifest.xml (1.5 KB)
+  app\src\main\assets\plans\couch_to_2k.json (1.3 KB)
+  app\src\main\assets\scoring\aft_2mr_scoring.json (0.7 KB)
+  app\src\main\assets\sql\seed_defaults.sql (3.6 KB)
+  app\src\main\assets\startup.properties (0.4 KB)
+  app\src\main\java\com\armyreadygo\config\StartupConfig.java (7 KB)
+  app\src\main\java\com\armyreadygo\db\ArmyReadyGoDbHelper.java (11.1 KB)
+  app\src\main\java\com\armyreadygo\db\SettingsDao.java (7.3 KB)
+  app\src\main\java\com\armyreadygo\db\UserProfileRecord.java (1.5 KB)
+  app\src\main\java\com\armyreadygo\db\WorkoutDao.java (4.1 KB)
+  app\src\main\java\com\armyreadygo\PtTestEvaluator.java (2.1 KB)
+  app\src\main\java\com\armyreadygo\StrengthEventTimer.java (1.5 KB)
+  app\src\main\java\com\armyreadygo\ui\MainActivity.java (3.5 KB)
+  app\src\main\java\com\armyreadygo\ui\PtTestActivity.java (5.5 KB)
+  app\src\main\java\com\armyreadygo\ui\SettingsActivity.java (3.9 KB)
+  app\src\main\java\com\armyreadygo\ui\WorkoutActivity.java (6.4 KB)
+  app\src\main\java\com\armyreadygo\UserProfile.java (2.9 KB)
+  app\src\main\java\com\armyreadygo\WorkoutScheduler.java (1.3 KB)
+  app\src\main\java\com\armyreadygo\WorkoutSessionController.java (1 KB)
+  app\src\main\res\drawable\ic_launcher_shield.xml (0.5 KB)
+  app\src\main\res\layout\activity_main.xml (4.3 KB)
+  app\src\main\res\layout\activity_pt_test.xml (4.9 KB)
+  app\src\main\res\layout\activity_settings.xml (5.4 KB)
+  app\src\main\res\layout\activity_workout.xml (5 KB)
+  app\src\main\res\values\colors.xml (0.5 KB)
+  app\src\main\res\values\strings.xml (0.8 KB)
+  app\src\main\res\values\themes.xml (0.5 KB)
+  app\src\test\java\com\armyreadygo\config\StartupConfigTest.java (2.6 KB)
+  app\src\test\java\com\armyreadygo\UserProfileTest.java (0.8 KB)
+  build.gradle.kts (0.1 KB)
+  coach-audio\build.gradle.kts (0.5 KB)
+  coach-audio\src\main\java\com\armyreadygo\coachaudio\DrillSergeantCoach.java (1.5 KB)
+  gps-api\build.gradle.kts (0.5 KB)
+  gps-api\src\main\java\com\armyreadygo\gpsapi\GpsSample.java (1.3 KB)
+  gps-api\src\main\java\com\armyreadygo\gpsapi\RollingPaceTracker.java (2.7 KB)
+  gradle.properties (0.1 KB)
+  gradle\libs.versions.toml (1.1 KB)
+  gradle\wrapper\gradle-wrapper.jar (47.3 KB)
+  gradle\wrapper\gradle-wrapper.properties (0.3 KB)
+  gradle-diag.log (14.1 KB)
+  gradlew (8.5 KB)
+  gradlew.bat (2.8 KB)
+  hr-api\build.gradle.kts (0.5 KB)
+  hr-api\src\main\java\com\armyreadygo\hrapi\HrSample.java (0.6 KB)
+  local.properties (0.4 KB)
+  settings.gradle.kts (0.5 KB)
+  wear\build.gradle.kts (0.8 KB)
+  wear\src\main\AndroidManifest.xml (1.1 KB)
+  wear\src\main\java\com\armyreadygo\wear\ui\WearMainActivity.java (1.8 KB)
+  wear\src\main\java\com\armyreadygo\wear\WatchWorkoutService.java (0.8 KB)
+  wear\src\main\res\drawable\ic_launcher_shield.xml (0.5 KB)
+  wear\src\main\res\layout\activity_wear_main.xml (1.7 KB)
+  wear\src\main\res\values\strings.xml (0.2 KB)
+
+================================================================================
+FILE: app\build.gradle.kts
+================================================================================
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace = "com.armyreadygo"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.armyreadygo"
+        minSdk = 28
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0-MVP"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation(project(":gps-api"))
+    implementation(project(":hr-api"))
+    implementation(project(":coach-audio"))
+
+    implementation(libs.appcompat)
+    implementation(libs.play.services.wearable)
+    implementation(libs.play.services.maps)
+
+    testImplementation(libs.junit)
+}
+
+
+================================================================================
+FILE: app\src\main\AndroidManifest.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_shield"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_shield"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ArmyReadyGo">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.PtTestActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.WorkoutActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+    </application>
+
+</manifest>
+
+
+================================================================================
+FILE: app\src\main\assets\plans\couch_to_2k.json
+================================================================================
+{
+  "planId": "couch_to_2k",
+  "title": "Couch-to-2K Foundation (Week 1)",
+  "description": "Foundational walk/trot progression designed for Army Fitness Test preparation.",
+  "targetDistanceMeters": 2000.0,
+  "blocks": [
+    {
+      "blockType": "WARMUP",
+      "durationSeconds": 300,
+      "targetPaceMinPerMile": 15.0,
+      "description": "Dynamic warm-up walk and light mobility."
+    },
+    {
+      "blockType": "WALK_REST",
+      "durationSeconds": 180,
+      "targetPaceMinPerMile": 16.0,
+      "description": "Brisk recovery walk."
+    },
+    {
+      "blockType": "TROT",
+      "durationSeconds": 120,
+      "targetPaceMinPerMile": 12.5,
+      "description": "Easy sustainable trot / jog."
+    },
+    {
+      "blockType": "WALK_REST",
+      "durationSeconds": 180,
+      "targetPaceMinPerMile": 16.0,
+      "description": "Brisk recovery walk."
+    },
+    {
+      "blockType": "TROT",
+      "durationSeconds": 120,
+      "targetPaceMinPerMile": 12.5,
+      "description": "Easy sustainable trot / jog."
+    },
+    {
+      "blockType": "WALK_REST",
+      "durationSeconds": 180,
+      "targetPaceMinPerMile": 16.0,
+      "description": "Brisk recovery walk."
+    },
+    {
+      "blockType": "COOLDOWN",
+      "durationSeconds": 300,
+      "targetPaceMinPerMile": 15.0,
+      "description": "Cool-down walk and stretch."
+    }
+  ]
+}
+
+
+================================================================================
+FILE: app\src\main\assets\scoring\aft_2mr_scoring.json
+================================================================================
+{
+  "event": "TWO_MILE_RUN",
+  "scoringStandard": "GENERAL_300_AND_COMBAT_350",
+  "passingScore": 60,
+  "ageBrackets": [
+    {
+      "minAge": 42,
+      "maxAge": 46,
+      "passingSeconds": 1368,
+      "passingPaceMinPerMile": 11.4,
+      "description": "Target bracket for 46-year-old veteran (born Nov 20, 1980)",
+      "pointsTable": [
+        { "points": 100, "maxSeconds": 830, "paceMinPerMile": 6.91 },
+        { "points": 90, "maxSeconds": 920, "paceMinPerMile": 7.66 },
+        { "points": 80, "maxSeconds": 1010, "paceMinPerMile": 8.41 },
+        { "points": 70, "maxSeconds": 1100, "paceMinPerMile": 9.16 },
+        { "points": 60, "maxSeconds": 1368, "paceMinPerMile": 11.4 }
+      ]
+    }
+  ]
+}
+
+
+================================================================================
+FILE: app\src\main\assets\startup.properties
+================================================================================
+# ArmyReadyGo Startup Bootstrap Configuration
+# Strictly lightweight bootstrap properties only.
+# Dynamic user preferences, workout plans, and AFT scoring brackets are stored in SQLite.
+
+db.name=army_ready_go.db
+db.version=2
+db.foreign.keys.enabled=true
+db.seed.enabled=true
+db.seed.asset.path=sql/seed_defaults.sql
+
+startup.default.plan.id=couch_to_2k
+logging.level=INFO
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\config\StartupConfig.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.config;
+
+import android.content.res.AssetManager;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
+/**
+ * StartupConfig loads lightweight bootstrap parameters from assets/startup.properties.
+ * All dynamic user preferences, workout plans, and AFT scoring standards are managed in SQLite.
+ */
+public class StartupConfig {
+    public static final String DEFAULT_ASSET_FILE = "startup.properties";
+
+    private static final String KEY_DB_NAME = "db.name";
+    private static final String KEY_DB_VERSION = "db.version";
+    private static final String KEY_FOREIGN_KEYS = "db.foreign.keys.enabled";
+    private static final String KEY_SEED_ENABLED = "db.seed.enabled";
+    private static final String KEY_SEED_PATH = "db.seed.asset.path";
+    private static final String KEY_DEFAULT_PLAN_ID = "startup.default.plan.id";
+    private static final String KEY_LOGGING_LEVEL = "logging.level";
+
+    private final String databaseName;
+    private final int databaseVersion;
+    private final boolean foreignKeysEnabled;
+    private final boolean seedEnabled;
+    private final String seedAssetPath;
+    private final String defaultPlanId;
+    private final String loggingLevel;
+
+    /**
+     * Constructs an immutable StartupConfig instance.
+     */
+    public StartupConfig(
+            String databaseName,
+            int databaseVersion,
+            boolean foreignKeysEnabled,
+            boolean seedEnabled,
+            String seedAssetPath,
+            String defaultPlanId,
+            String loggingLevel) {
+        this.databaseName = databaseName;
+        this.databaseVersion = databaseVersion;
+        this.foreignKeysEnabled = foreignKeysEnabled;
+        this.seedEnabled = seedEnabled;
+        this.seedAssetPath = seedAssetPath;
+        this.defaultPlanId = defaultPlanId;
+        this.loggingLevel = loggingLevel;
+    }
+
+    /**
+     * Loads StartupConfig from the default startup.properties file in Android assets.
+     *
+     * @param assetManager Android AssetManager used to open startup.properties.
+     * @return Parsed StartupConfig object.
+     */
+    public static StartupConfig loadFromAssets(AssetManager assetManager) {
+        if (assetManager == null) {
+            throw new IllegalArgumentException(
+                    "ACTION REQUIRED: AssetManager must not be null when loading startup.properties.");
+        }
+
+        try (InputStream inputStream = assetManager.open(DEFAULT_ASSET_FILE)) {
+            StartupConfig result = loadFromStream(inputStream);
+            return result;
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "ACTION REQUIRED: Failed to read assets/" + DEFAULT_ASSET_FILE
+                            + ". Ensure the file exists in app/src/main/assets/.",
+                    exception);
+        }
+    }
+
+    /**
+     * Loads StartupConfig from any InputStream (enables pure Java JUnit testing without Android runtime).
+     *
+     * @param inputStream Stream containing key=value bootstrap properties.
+     * @return Parsed StartupConfig object.
+     */
+    public static StartupConfig loadFromStream(InputStream inputStream) {
+        if (inputStream == null) {
+            throw new IllegalArgumentException(
+                    "ACTION REQUIRED: InputStream for startup.properties must not be null.");
+        }
+
+        Properties properties = readProperties(inputStream);
+        String dbName = getRequiredString(properties, KEY_DB_NAME, "army_ready_go.db");
+        int dbVersion = parsePositiveInt(properties, KEY_DB_VERSION, 2);
+        boolean foreignKeys = parseBoolean(properties, KEY_FOREIGN_KEYS, true);
+        boolean seedOnInit = parseBoolean(properties, KEY_SEED_ENABLED, true);
+        String seedPath = getRequiredString(properties, KEY_SEED_PATH, "sql/seed_defaults.sql");
+        String defaultPlan = getRequiredString(properties, KEY_DEFAULT_PLAN_ID, "couch_to_2k");
+        String logLevel = getRequiredString(properties, KEY_LOGGING_LEVEL, "INFO");
+
+        StartupConfig result = new StartupConfig(
+                dbName,
+                dbVersion,
+                foreignKeys,
+                seedOnInit,
+                seedPath,
+                defaultPlan,
+                logLevel);
+        return result;
+    }
+
+    private static Properties readProperties(InputStream inputStream) {
+        Properties properties = new Properties();
+        try {
+            properties.load(inputStream);
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "ACTION REQUIRED: Unable to parse startup.properties stream.",
+                    exception);
+        }
+        return properties;
+    }
+
+    private static String getRequiredString(Properties properties, String key, String fallbackValue) {
+        String rawValue = properties.getProperty(key);
+        String result = fallbackValue;
+        if (rawValue != null && !rawValue.trim().isEmpty()) {
+            result = rawValue.trim();
+        }
+        return result;
+    }
+
+    private static int parsePositiveInt(Properties properties, String key, int fallbackValue) {
+        String rawValue = properties.getProperty(key);
+        int result = fallbackValue;
+        if (rawValue != null && !rawValue.trim().isEmpty()) {
+            try {
+                int parsed = Integer.parseInt(rawValue.trim());
+                if (parsed <= 0) {
+                    throw new IllegalStateException(
+                            "ACTION REQUIRED: Property '" + key + "' must be a positive integer, got: " + parsed);
+                }
+                result = parsed;
+            } catch (NumberFormatException exception) {
+                throw new IllegalStateException(
+                        "ACTION REQUIRED: Property '" + key + "' is not a valid integer: '" + rawValue + "'.",
+                        exception);
+            }
+        }
+        return result;
+    }
+
+    private static boolean parseBoolean(Properties properties, String key, boolean fallbackValue) {
+        String rawValue = properties.getProperty(key);
+        boolean result = fallbackValue;
+        if (rawValue != null && !rawValue.trim().isEmpty()) {
+            result = Boolean.parseBoolean(rawValue.trim());
+        }
+        return result;
+    }
+
+    public String getDatabaseName() {
+        String result = this.databaseName;
+        return result;
+    }
+
+    public int getDatabaseVersion() {
+        int result = this.databaseVersion;
+        return result;
+    }
+
+    public boolean isForeignKeysEnabled() {
+        boolean result = this.foreignKeysEnabled;
+        return result;
+    }
+
+    public boolean isSeedEnabled() {
+        boolean result = this.seedEnabled;
+        return result;
+    }
+
+    public String getSeedAssetPath() {
+        String result = this.seedAssetPath;
+        return result;
+    }
+
+    public String getDefaultPlanId() {
+        String result = this.defaultPlanId;
+        return result;
+    }
+
+    public String getLoggingLevel() {
+        String result = this.loggingLevel;
+        return result;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\db\ArmyReadyGoDbHelper.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.db;
+
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import com.armyreadygo.config.StartupConfig;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * ArmyReadyGoDbHelper manages SQLite schema creation, incremental upgrades,
+ * foreign-key enforcement, and initial SQL seeding driven by StartupConfig.
+ */
+public class ArmyReadyGoDbHelper extends SQLiteOpenHelper {
+    private final Context appContext;
+    private final StartupConfig startupConfig;
+
+    /**
+     * Constructs ArmyReadyGoDbHelper using bootstrap parameters from startup.properties.
+     *
+     * @param context Android context (application context will be retained).
+     * @param startupConfig Parsed bootstrap configuration.
+     */
+    public ArmyReadyGoDbHelper(Context context, StartupConfig startupConfig) {
+        super(
+                context.getApplicationContext(),
+                startupConfig.getDatabaseName(),
+                null,
+                startupConfig.getDatabaseVersion());
+        this.appContext = context.getApplicationContext();
+        this.startupConfig = startupConfig;
+    }
+
+    /**
+     * Convenience factory that loads startup.properties from Android assets and creates the helper.
+     *
+     * @param context Android context.
+     * @return Initialized ArmyReadyGoDbHelper instance.
+     */
+    public static ArmyReadyGoDbHelper fromAssets(Context context) {
+        StartupConfig config = StartupConfig.loadFromAssets(context.getAssets());
+        ArmyReadyGoDbHelper result = new ArmyReadyGoDbHelper(context, config);
+        return result;
+    }
+
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        if (this.startupConfig.isForeignKeysEnabled()) {
+            db.setForeignKeyConstraintsEnabled(true);
+        }
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        if (this.startupConfig.isForeignKeysEnabled()) {
+            db.execSQL("PRAGMA foreign_keys = ON;");
+        }
+
+        createWorkoutHistoryTables(db);
+        createSettingsAndProfileTables(db);
+        createPlanAndScoringTables(db);
+        createIndexes(db);
+
+        if (this.startupConfig.isSeedEnabled()) {
+            seedDatabaseFromAsset(db, this.startupConfig.getSeedAssetPath());
+        }
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        if (this.startupConfig.isForeignKeysEnabled()) {
+            db.execSQL("PRAGMA foreign_keys = ON;");
+        }
+
+        // Incremental migration from schema v1 (history-only) to v2 (settings, profile, plans, scoring)
+        if (oldVersion < 2) {
+            createSettingsAndProfileTables(db);
+            createPlanAndScoringTables(db);
+            createPlanAndScoringIndexes(db);
+
+            if (this.startupConfig.isSeedEnabled()) {
+                seedDatabaseFromAsset(db, this.startupConfig.getSeedAssetPath());
+            }
+        }
+    }
+
+    private void createWorkoutHistoryTables(SQLiteDatabase db) {
+        String createSessionsSql = "CREATE TABLE IF NOT EXISTS workout_sessions ("
+                + "session_id TEXT PRIMARY KEY, "
+                + "session_type TEXT NOT NULL, "
+                + "plan_id TEXT, "
+                + "started_at_ms INTEGER NOT NULL, "
+                + "ended_at_ms INTEGER NOT NULL, "
+                + "total_distance_meters REAL NOT NULL, "
+                + "elapsed_seconds INTEGER NOT NULL, "
+                + "avg_pace_sec_per_mile REAL NOT NULL, "
+                + "avg_bpm INTEGER NOT NULL, "
+                + "max_bpm INTEGER NOT NULL, "
+                + "evaluated_age INTEGER NOT NULL, "
+                + "age_bracket TEXT NOT NULL, "
+                + "aft_score_points INTEGER, "
+                + "passed_flag INTEGER NOT NULL);";
+        db.execSQL(createSessionsSql);
+
+        String createSplitsSql = "CREATE TABLE IF NOT EXISTS split_records ("
+                + "split_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "session_id TEXT NOT NULL, "
+                + "split_index INTEGER NOT NULL, "
+                + "label TEXT NOT NULL, "
+                + "distance_meters REAL NOT NULL, "
+                + "duration_seconds INTEGER NOT NULL, "
+                + "pace_sec_per_mile REAL NOT NULL, "
+                + "projected_aft_points INTEGER, "
+                + "FOREIGN KEY (session_id) REFERENCES workout_sessions(session_id) ON DELETE CASCADE);";
+        db.execSQL(createSplitsSql);
+
+        String createRoutePointsSql = "CREATE TABLE IF NOT EXISTS route_points ("
+                + "point_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "session_id TEXT NOT NULL, "
+                + "sequence_num INTEGER NOT NULL, "
+                + "latitude REAL NOT NULL, "
+                + "longitude REAL NOT NULL, "
+                + "speed_mps REAL NOT NULL, "
+                + "bpm INTEGER NOT NULL, "
+                + "slowing_down_flag INTEGER NOT NULL, "
+                + "timestamp_ms INTEGER NOT NULL, "
+                + "FOREIGN KEY (session_id) REFERENCES workout_sessions(session_id) ON DELETE CASCADE);";
+        db.execSQL(createRoutePointsSql);
+    }
+
+    private void createSettingsAndProfileTables(SQLiteDatabase db) {
+        String createUserProfileSql = "CREATE TABLE IF NOT EXISTS user_profile ("
+                + "profile_id INTEGER PRIMARY KEY CHECK (profile_id = 1), "
+                + "birth_date TEXT NOT NULL, "
+                + "sex TEXT NOT NULL, "
+                + "standard_type TEXT NOT NULL, "
+                + "hr_ceiling_percent INTEGER NOT NULL, "
+                + "updated_at_ms INTEGER NOT NULL);";
+        db.execSQL(createUserProfileSql);
+
+        String createAppSettingsSql = "CREATE TABLE IF NOT EXISTS app_settings ("
+                + "setting_key TEXT PRIMARY KEY, "
+                + "setting_value TEXT NOT NULL, "
+                + "description TEXT, "
+                + "updated_at_ms INTEGER NOT NULL);";
+        db.execSQL(createAppSettingsSql);
+    }
+
+    private void createPlanAndScoringTables(SQLiteDatabase db) {
+        String createPlansSql = "CREATE TABLE IF NOT EXISTS workout_plans ("
+                + "plan_id TEXT PRIMARY KEY, "
+                + "title TEXT NOT NULL, "
+                + "description TEXT, "
+                + "target_distance_meters REAL NOT NULL);";
+        db.execSQL(createPlansSql);
+
+        String createBlocksSql = "CREATE TABLE IF NOT EXISTS workout_blocks ("
+                + "block_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "plan_id TEXT NOT NULL, "
+                + "block_order INTEGER NOT NULL, "
+                + "block_type TEXT NOT NULL, "
+                + "duration_seconds INTEGER NOT NULL, "
+                + "target_pace_min_per_mile REAL NOT NULL, "
+                + "description TEXT, "
+                + "UNIQUE (plan_id, block_order), "
+                + "FOREIGN KEY (plan_id) REFERENCES workout_plans(plan_id) ON DELETE CASCADE);";
+        db.execSQL(createBlocksSql);
+
+        String createBracketsSql = "CREATE TABLE IF NOT EXISTS aft_scoring_brackets ("
+                + "bracket_id TEXT PRIMARY KEY, "
+                + "sex TEXT NOT NULL, "
+                + "min_age INTEGER NOT NULL, "
+                + "max_age INTEGER NOT NULL, "
+                + "passing_seconds INTEGER NOT NULL, "
+                + "passing_pace_min_per_mile REAL NOT NULL);";
+        db.execSQL(createBracketsSql);
+
+        String createTiersSql = "CREATE TABLE IF NOT EXISTS aft_scoring_tiers ("
+                + "tier_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "bracket_id TEXT NOT NULL, "
+                + "points INTEGER NOT NULL, "
+                + "max_seconds INTEGER NOT NULL, "
+                + "pace_min_per_mile REAL NOT NULL, "
+                + "UNIQUE (bracket_id, points), "
+                + "FOREIGN KEY (bracket_id) REFERENCES aft_scoring_brackets(bracket_id) ON DELETE CASCADE);";
+        db.execSQL(createTiersSql);
+    }
+
+    private void createIndexes(SQLiteDatabase db) {
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_split_records_session ON split_records(session_id);");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_route_points_session_seq ON route_points(session_id, sequence_num);");
+        createPlanAndScoringIndexes(db);
+    }
+
+    private void createPlanAndScoringIndexes(SQLiteDatabase db) {
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_workout_blocks_plan_order ON workout_blocks(plan_id, block_order);");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_aft_brackets_sex_age ON aft_scoring_brackets(sex, min_age, max_age);");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_aft_tiers_bracket_points ON aft_scoring_tiers(bracket_id, points);");
+    }
+
+    private void seedDatabaseFromAsset(SQLiteDatabase db, String assetPath) {
+        List<String> sqlStatements = readSqlStatementsFromAsset(assetPath);
+        db.beginTransaction();
+        try {
+            for (int index = 0; index < sqlStatements.size(); index++) {
+                String statement = sqlStatements.get(index);
+                db.execSQL(statement);
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    private List<String> readSqlStatementsFromAsset(String assetPath) {
+        AssetManager assetManager = this.appContext.getAssets();
+        StringBuilder scriptBuilder = new StringBuilder();
+
+        try (InputStream inputStream = assetManager.open(assetPath);
+             BufferedReader reader = new BufferedReader(
+                     new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+            String line = reader.readLine();
+            while (line != null) {
+                String trimmedLine = line.trim();
+                if (!trimmedLine.isEmpty() && !trimmedLine.startsWith("--")) {
+                    scriptBuilder.append(trimmedLine).append('\n');
+                }
+                line = reader.readLine();
+            }
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "ACTION REQUIRED: Unable to load SQL seed asset at 'assets/" + assetPath
+                            + "'. Verify db.seed.asset.path in startup.properties.",
+                    exception);
+        }
+
+        List<String> statements = splitSqlScript(scriptBuilder.toString());
+        return statements;
+    }
+
+    private List<String> splitSqlScript(String scriptContent) {
+        List<String> statements = new ArrayList<>();
+        String[] rawStatements = scriptContent.split(";");
+        for (int index = 0; index < rawStatements.length; index++) {
+            String candidate = rawStatements[index].trim();
+            if (!candidate.isEmpty()) {
+                statements.add(candidate + ";");
+            }
+        }
+        return statements;
+    }
+
+    public StartupConfig getStartupConfig() {
+        StartupConfig result = this.startupConfig;
+        return result;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\db\SettingsDao.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.db;
+
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * SettingsDao provides typed SQLite persistence for application runtime settings
+ * (app_settings table) and the veteran profile (user_profile table).
+ */
+public class SettingsDao {
+    private static final int SINGLETON_PROFILE_ID = 1;
+
+    private final ArmyReadyGoDbHelper dbHelper;
+
+    public SettingsDao(ArmyReadyGoDbHelper dbHelper) {
+        this.dbHelper = dbHelper;
+    }
+
+    /**
+     * Reads a string setting from app_settings, returning defaultValue if absent.
+     */
+    public String getSetting(String settingKey, String defaultValue) {
+        SQLiteDatabase database = this.dbHelper.getReadableDatabase();
+        String[] columns = new String[]{"setting_value"};
+        String[] selectionArgs = new String[]{settingKey};
+        String result = defaultValue;
+
+        try (Cursor cursor = database.query(
+                "app_settings",
+                columns,
+                "setting_key = ?",
+                selectionArgs,
+                null,
+                null,
+                null)) {
+            if (cursor.moveToFirst()) {
+                result = cursor.getString(0);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Reads an integer setting from app_settings, falling back to defaultValue if missing or invalid.
+     */
+    public int getIntSetting(String settingKey, int defaultValue) {
+        String rawValue = getSetting(settingKey, null);
+        int result = defaultValue;
+        if (rawValue != null && !rawValue.trim().isEmpty()) {
+            try {
+                result = Integer.parseInt(rawValue.trim());
+            } catch (NumberFormatException ignored) {
+                result = defaultValue;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Reads a boolean setting from app_settings, falling back to defaultValue if absent.
+     */
+    public boolean getBooleanSetting(String settingKey, boolean defaultValue) {
+        String rawValue = getSetting(settingKey, null);
+        boolean result = defaultValue;
+        if (rawValue != null && !rawValue.trim().isEmpty()) {
+            result = Boolean.parseBoolean(rawValue.trim());
+        }
+        return result;
+    }
+
+    /**
+     * Inserts or updates a single runtime setting in app_settings.
+     */
+    public boolean putSetting(String settingKey, String settingValue, String description) {
+        SQLiteDatabase database = this.dbHelper.getWritableDatabase();
+        ContentValues values = buildSettingContentValues(settingKey, settingValue, description);
+        long rowId = database.insertWithOnConflict(
+                "app_settings",
+                null,
+                values,
+                SQLiteDatabase.CONFLICT_REPLACE);
+        boolean result = rowId != -1L;
+        return result;
+    }
+
+    /**
+     * Upserts a batch of settings atomically within a single SQLite transaction.
+     */
+    public boolean putSettingsBatch(Map<String, String> settingsMap) {
+        SQLiteDatabase database = this.dbHelper.getWritableDatabase();
+        database.beginTransaction();
+        boolean result = false;
+
+        try {
+            for (Map.Entry<String, String> entry : settingsMap.entrySet()) {
+                ContentValues values = buildSettingContentValues(
+                        entry.getKey(),
+                        entry.getValue(),
+                        null);
+                database.insertWithOnConflict(
+                        "app_settings",
+                        null,
+                        values,
+                        SQLiteDatabase.CONFLICT_REPLACE);
+            }
+            database.setTransactionSuccessful();
+            result = true;
+        } finally {
+            database.endTransaction();
+        }
+        return result;
+    }
+
+    /**
+     * Loads all key-value settings ordered alphabetically by key.
+     */
+    public Map<String, String> getAllSettings() {
+        SQLiteDatabase database = this.dbHelper.getReadableDatabase();
+        Map<String, String> result = new LinkedHashMap<>();
+        String[] columns = new String[]{"setting_key", "setting_value"};
+
+        try (Cursor cursor = database.query(
+                "app_settings",
+                columns,
+                null,
+                null,
+                null,
+                null,
+                "setting_key ASC")) {
+            while (cursor.moveToNext()) {
+                String key = cursor.getString(0);
+                String value = cursor.getString(1);
+                result.put(key, value);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Loads the persisted veteran profile (singleton row id = 1) or null if uninitialized.
+     */
+    public UserProfileRecord getUserProfileRecord() {
+        SQLiteDatabase database = this.dbHelper.getReadableDatabase();
+        String[] columns = new String[]{
+                "profile_id",
+                "birth_date",
+                "sex",
+                "standard_type",
+                "hr_ceiling_percent",
+                "updated_at_ms"
+        };
+        String[] selectionArgs = new String[]{String.valueOf(SINGLETON_PROFILE_ID)};
+        UserProfileRecord result = null;
+
+        try (Cursor cursor = database.query(
+                "user_profile",
+                columns,
+                "profile_id = ?",
+                selectionArgs,
+                null,
+                null,
+                null)) {
+            if (cursor.moveToFirst()) {
+                result = new UserProfileRecord(
+                        cursor.getInt(0),
+                        cursor.getString(1),
+                        cursor.getString(2),
+                        cursor.getString(3),
+                        cursor.getInt(4),
+                        cursor.getLong(5));
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Persists or updates the veteran profile row in SQLite.
+     */
+    public boolean saveUserProfileRecord(UserProfileRecord profileRecord) {
+        SQLiteDatabase database = this.dbHelper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("profile_id", SINGLETON_PROFILE_ID);
+        values.put("birth_date", profileRecord.getBirthDate());
+        values.put("sex", profileRecord.getSex());
+        values.put("standard_type", profileRecord.getStandardType());
+        values.put("hr_ceiling_percent", profileRecord.getHrCeilingPercent());
+        values.put("updated_at_ms", System.currentTimeMillis());
+
+        long rowId = database.insertWithOnConflict(
+                "user_profile",
+                null,
+                values,
+                SQLiteDatabase.CONFLICT_REPLACE);
+        boolean result = rowId != -1L;
+        return result;
+    }
+
+    private ContentValues buildSettingContentValues(
+            String settingKey,
+            String settingValue,
+            String description) {
+        ContentValues values = new ContentValues();
+        values.put("setting_key", settingKey);
+        values.put("setting_value", settingValue);
+        if (description != null) {
+            values.put("description", description);
+        }
+        values.put("updated_at_ms", System.currentTimeMillis());
+        return values;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\db\UserProfileRecord.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.db;
+
+/**
+ * Immutable DTO representing the persisted veteran profile row in SQLite (user_profile table).
+ */
+public class UserProfileRecord {
+    private final int profileId;
+    private final String birthDate;
+    private final String sex;
+    private final String standardType;
+    private final int hrCeilingPercent;
+    private final long updatedAtMs;
+
+    public UserProfileRecord(
+            int profileId,
+            String birthDate,
+            String sex,
+            String standardType,
+            int hrCeilingPercent,
+            long updatedAtMs) {
+        this.profileId = profileId;
+        this.birthDate = birthDate;
+        this.sex = sex;
+        this.standardType = standardType;
+        this.hrCeilingPercent = hrCeilingPercent;
+        this.updatedAtMs = updatedAtMs;
+    }
+
+    public int getProfileId() {
+        int result = this.profileId;
+        return result;
+    }
+
+    public String getBirthDate() {
+        String result = this.birthDate;
+        return result;
+    }
+
+    public String getSex() {
+        String result = this.sex;
+        return result;
+    }
+
+    public String getStandardType() {
+        String result = this.standardType;
+        return result;
+    }
+
+    public int getHrCeilingPercent() {
+        int result = this.hrCeilingPercent;
+        return result;
+    }
+
+    public long getUpdatedAtMs() {
+        long result = this.updatedAtMs;
+        return result;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\db\WorkoutDao.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.db;
+
+import android.content.ContentValues;
+import android.database.sqlite.SQLiteDatabase;
+import java.util.List;
+
+/**
+ * WorkoutDao handles transactional SQLite persistence for workout sessions,
+ * split records, and GPS/HR route points.
+ */
+public class WorkoutDao {
+    private final ArmyReadyGoDbHelper dbHelper;
+
+    public WorkoutDao(ArmyReadyGoDbHelper dbHelper) {
+        this.dbHelper = dbHelper;
+    }
+
+    /**
+     * Inserts a workout session along with its split records and route points inside one transaction.
+     */
+    public boolean insertWorkoutSession(
+            String sessionId,
+            String sessionType,
+            String planId,
+            long startedAtMs,
+            long endedAtMs,
+            double totalDistanceMeters,
+            int elapsedSeconds,
+            double avgPaceSecPerMile,
+            int avgBpm,
+            int maxBpm,
+            int evaluatedAge,
+            String ageBracket,
+            Integer aftScorePoints,
+            int passedFlag,
+            List<ContentValues> splitRecordsList,
+            List<ContentValues> routePointsList) {
+        SQLiteDatabase database = this.dbHelper.getWritableDatabase();
+        database.beginTransaction();
+        boolean result = false;
+
+        try {
+            ContentValues sessionValues = buildSessionValues(
+                    sessionId,
+                    sessionType,
+                    planId,
+                    startedAtMs,
+                    endedAtMs,
+                    totalDistanceMeters,
+                    elapsedSeconds,
+                    avgPaceSecPerMile,
+                    avgBpm,
+                    maxBpm,
+                    evaluatedAge,
+                    ageBracket,
+                    aftScorePoints,
+                    passedFlag);
+
+            long rowId = database.insert("workout_sessions", null, sessionValues);
+            if (rowId != -1L) {
+                insertChildRows(database, "split_records", sessionId, splitRecordsList);
+                insertChildRows(database, "route_points", sessionId, routePointsList);
+                database.setTransactionSuccessful();
+                result = true;
+            }
+        } finally {
+            database.endTransaction();
+        }
+        return result;
+    }
+
+    private ContentValues buildSessionValues(
+            String sessionId,
+            String sessionType,
+            String planId,
+            long startedAtMs,
+            long endedAtMs,
+            double totalDistanceMeters,
+            int elapsedSeconds,
+            double avgPaceSecPerMile,
+            int avgBpm,
+            int maxBpm,
+            int evaluatedAge,
+            String ageBracket,
+            Integer aftScorePoints,
+            int passedFlag) {
+        ContentValues values = new ContentValues();
+        values.put("session_id", sessionId);
+        values.put("session_type", sessionType);
+        values.put("plan_id", planId);
+        values.put("started_at_ms", startedAtMs);
+        values.put("ended_at_ms", endedAtMs);
+        values.put("total_distance_meters", totalDistanceMeters);
+        values.put("elapsed_seconds", elapsedSeconds);
+        values.put("avg_pace_sec_per_mile", avgPaceSecPerMile);
+        values.put("avg_bpm", avgBpm);
+        values.put("max_bpm", maxBpm);
+        values.put("evaluated_age", evaluatedAge);
+        values.put("age_bracket", ageBracket);
+        if (aftScorePoints != null) {
+            values.put("aft_score_points", aftScorePoints);
+        }
+        values.put("passed_flag", passedFlag);
+        return values;
+    }
+
+    private void insertChildRows(
+            SQLiteDatabase database,
+            String tableName,
+            String sessionId,
+            List<ContentValues> rows) {
+        if (rows == null) {
+            return;
+        }
+        for (int index = 0; index < rows.size(); index++) {
+            ContentValues rowValues = new ContentValues(rows.get(index));
+            rowValues.put("session_id", sessionId);
+            database.insertOrThrow(tableName, null, rowValues);
+        }
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\PtTestEvaluator.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo;
+
+/**
+ * PtTestEvaluator manages the official AFT 2-mile PT Test mode, split checks,
+ * live projections, auto-stop at 3,218.69 meters, and age-scaled 0-100 scoring.
+ */
+public class PtTestEvaluator {
+    private double targetDistanceMeters;
+    private double currentDistanceMeters;
+    private int elapsedSeconds;
+    private boolean isFinished;
+    private double lastSplitMilestoneMiles;
+
+    public PtTestEvaluator() {
+        this.targetDistanceMeters = 3218.69;
+        this.currentDistanceMeters = 0.0;
+        this.elapsedSeconds = 0;
+        this.isFinished = false;
+        this.lastSplitMilestoneMiles = 0.0;
+    }
+
+    /**
+     * Updates test progress with distance delta and elapsed time.
+     */
+    public boolean updateProgress(double distanceDeltaMeters, int timeDeltaSeconds) {
+        if (this.isFinished) {
+            boolean finishedStatus = true;
+            return finishedStatus;
+        }
+
+        this.currentDistanceMeters += distanceDeltaMeters;
+        this.elapsedSeconds += timeDeltaSeconds;
+
+        if (this.currentDistanceMeters >= this.targetDistanceMeters) {
+            this.currentDistanceMeters = this.targetDistanceMeters;
+            this.isFinished = true;
+        }
+
+        boolean currentFinishedStatus = this.isFinished;
+        return currentFinishedStatus;
+    }
+
+    /**
+     * Checks if a 0.5-mile split milestone has been reached.
+     */
+    public Double checkForSplitAlert() {
+        double currentMiles = this.currentDistanceMeters / 1609.344;
+        double nextMilestone = this.lastSplitMilestoneMiles + 0.5;
+
+        if (currentMiles >= nextMilestone && nextMilestone <= 2.0) {
+            this.lastSplitMilestoneMiles = nextMilestone;
+            Double triggeredMilestone = nextMilestone;
+            return triggeredMilestone;
+        }
+
+        Double noSplit = null;
+        return noSplit;
+    }
+
+    /**
+     * Gets whether test is finished.
+     */
+    public boolean getIsFinished() {
+        boolean finished = this.isFinished;
+        return finished;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\StrengthEventTimer.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo;
+
+/**
+ * StrengthEventTimer manages 2-minute countdown event timers for Hand-Release Push-Ups,
+ * Sit-Ups, and AFT Plank holds with manual rep logging.
+ */
+public class StrengthEventTimer {
+    private int remainingSeconds;
+    private int recordedReps;
+    private boolean isRunning;
+
+    public StrengthEventTimer(int durationSeconds) {
+        this.remainingSeconds = durationSeconds;
+        this.recordedReps = 0;
+        this.isRunning = false;
+    }
+
+    /**
+     * Ticks the strength countdown timer by one second.
+     */
+    public boolean tick() {
+        if (!this.isRunning) {
+            boolean activeStatus = false;
+            return activeStatus;
+        }
+
+        if (this.remainingSeconds > 0) {
+            this.remainingSeconds--;
+        }
+
+        boolean finished = this.remainingSeconds <= 0;
+        if (finished) {
+            this.isRunning = false;
+        }
+
+        boolean finalFinished = finished;
+        return finalFinished;
+    }
+
+    /**
+     * Records manual reps for push-ups or sit-ups.
+     */
+    public void recordReps(int reps) {
+        this.recordedReps = reps;
+    }
+
+    /**
+     * Gets recorded reps.
+     */
+    public int getRecordedReps() {
+        int reps = this.recordedReps;
+        return reps;
+    }
+
+    /**
+     * Gets remaining seconds.
+     */
+    public int getRemainingSeconds() {
+        int seconds = this.remainingSeconds;
+        return seconds;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\ui\MainActivity.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.ui;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import com.armyreadygo.R;
+import com.armyreadygo.UserProfile;
+import com.armyreadygo.db.ArmyReadyGoDbHelper;
+import com.armyreadygo.db.SettingsDao;
+import com.armyreadygo.db.UserProfileRecord;
+
+/**
+ * MainActivity serves as the launch dashboard for ArmyReadyGo on Android phones.
+ * It loads the persisted veteran profile and active plan from SQLite via SettingsDao.
+ */
+public class MainActivity extends AppCompatActivity {
+    private SettingsDao settingsDao;
+    private TextView tvProfileSummary;
+    private TextView tvHrGuardrails;
+    private TextView tvActivePlan;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        ArmyReadyGoDbHelper dbHelper = ArmyReadyGoDbHelper.fromAssets(this);
+        this.settingsDao = new SettingsDao(dbHelper);
+
+        bindViews();
+        bindNavigationButtons();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshDashboardFromDatabase();
+    }
+
+    private void bindViews() {
+        this.tvProfileSummary = findViewById(R.id.tvProfileSummary);
+        this.tvHrGuardrails = findViewById(R.id.tvHrGuardrails);
+        this.tvActivePlan = findViewById(R.id.tvActivePlan);
+    }
+
+    private void bindNavigationButtons() {
+        Button btnPtTest = findViewById(R.id.btnLaunchPtTest);
+        btnPtTest.setOnClickListener(view -> openScreen(PtTestActivity.class));
+
+        Button btnWorkout = findViewById(R.id.btnLaunchWorkout);
+        btnWorkout.setOnClickListener(view -> openScreen(WorkoutActivity.class));
+
+        Button btnSettings = findViewById(R.id.btnLaunchSettings);
+        btnSettings.setOnClickListener(view -> openScreen(SettingsActivity.class));
+    }
+
+    private void openScreen(Class<?> targetActivityClass) {
+        Intent intent = new Intent(this, targetActivityClass);
+        startActivity(intent);
+    }
+
+    private void refreshDashboardFromDatabase() {
+        UserProfileRecord record = this.settingsDao.getUserProfileRecord();
+        UserProfile profile = buildUserProfile(record);
+
+        long nowMillis = System.currentTimeMillis();
+        int currentAge = profile.calculateAge(nowMillis);
+        int maxHr = profile.calculateMaxHeartRate(nowMillis);
+        int hrCeiling = profile.calculateHrCeiling(nowMillis);
+
+        String summaryText = "Age: " + currentAge + " (" + profile.getSex() + ") | "
+                + profile.getStandardType() + "\nDOB: " + profile.getBirthDate();
+        String hrText = "Max HR: " + maxHr + " BPM | Safe Ceiling: " + hrCeiling + " BPM";
+        String activePlanId = this.settingsDao.getSetting("active_plan_id", "couch_to_2k");
+        String planText = "Active Plan: " + activePlanId;
+
+        this.tvProfileSummary.setText(summaryText);
+        this.tvHrGuardrails.setText(hrText);
+        this.tvActivePlan.setText(planText);
+    }
+
+    private UserProfile buildUserProfile(UserProfileRecord record) {
+        UserProfile result;
+        if (record != null) {
+            result = new UserProfile(
+                    record.getBirthDate(),
+                    record.getSex(),
+                    record.getStandardType());
+        } else {
+            result = new UserProfile();
+        }
+        return result;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\ui\PtTestActivity.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.ui;
+
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import com.armyreadygo.PtTestEvaluator;
+import com.armyreadygo.R;
+import com.armyreadygo.coachaudio.DrillSergeantCoach;
+import java.util.Locale;
+
+/**
+ * PtTestActivity runs the 2.00-mile AFT PT Test time trial screen with 0.5-mile split cues.
+ */
+public class PtTestActivity extends AppCompatActivity {
+    private static final double METERS_PER_MILE = 1609.344;
+    private static final double SIMULATED_SPEED_MPS = 2.8;
+
+    private TextView tvPtElapsed;
+    private TextView tvPtDistance;
+    private TextView tvPtStatus;
+    private TextView tvPtCoachCue;
+    private Button btnStartPause;
+
+    private PtTestEvaluator evaluator;
+    private DrillSergeantCoach coach;
+    private Handler tickHandler;
+    private Runnable tickRunnable;
+
+    private boolean isRunning;
+    private int elapsedSeconds;
+    private double coveredMeters;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_pt_test);
+
+        this.evaluator = new PtTestEvaluator();
+        this.coach = new DrillSergeantCoach();
+        this.tickHandler = new Handler(Looper.getMainLooper());
+        this.isRunning = false;
+        this.elapsedSeconds = 0;
+        this.coveredMeters = 0.0;
+
+        bindViews();
+        configureTickLoop();
+        renderMetrics();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        this.tickHandler.removeCallbacks(this.tickRunnable);
+    }
+
+    private void bindViews() {
+        this.tvPtElapsed = findViewById(R.id.tvPtElapsed);
+        this.tvPtDistance = findViewById(R.id.tvPtDistance);
+        this.tvPtStatus = findViewById(R.id.tvPtStatus);
+        this.tvPtCoachCue = findViewById(R.id.tvPtCoachCue);
+        this.btnStartPause = findViewById(R.id.btnPtStartPause);
+        Button btnReset = findViewById(R.id.btnPtReset);
+
+        this.btnStartPause.setOnClickListener(view -> toggleStartPause());
+        btnReset.setOnClickListener(view -> resetTest());
+    }
+
+    private void configureTickLoop() {
+        this.tickRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (isRunning) {
+                    advanceOneSecond();
+                    if (isRunning) {
+                        tickHandler.postDelayed(this, 1000L);
+                    }
+                }
+            }
+        };
+    }
+
+    private void toggleStartPause() {
+        if (this.evaluator.getIsFinished()) {
+            return;
+        }
+        if (this.isRunning) {
+            this.isRunning = false;
+            this.tickHandler.removeCallbacks(this.tickRunnable);
+            this.btnStartPause.setText(R.string.btn_start);
+            this.tvPtStatus.setText("Status: Paused");
+        } else {
+            this.isRunning = true;
+            this.btnStartPause.setText(R.string.btn_pause);
+            this.tvPtStatus.setText("Status: Running 2-Mile Time Trial");
+            if (this.elapsedSeconds == 0) {
+                String startCue = this.coach.generateCue("WARMUP_START");
+                this.tvPtCoachCue.setText(startCue);
+            }
+            this.tickHandler.postDelayed(this.tickRunnable, 1000L);
+        }
+    }
+
+    private void advanceOneSecond() {
+        this.elapsedSeconds++;
+        this.coveredMeters += SIMULATED_SPEED_MPS;
+        boolean finished = this.evaluator.updateProgress(SIMULATED_SPEED_MPS, 1);
+
+        Double splitMilestone = this.evaluator.checkForSplitAlert();
+        if (splitMilestone != null) {
+            String splitText = String.format(
+                    Locale.US,
+                    "Split milestone: %.1f miles complete. Keep pushing!",
+                    splitMilestone);
+            this.tvPtCoachCue.setText(splitText);
+        }
+
+        if (finished) {
+            this.isRunning = false;
+            this.coveredMeters = 3218.69;
+            this.btnStartPause.setText(R.string.btn_start);
+            this.tvPtStatus.setText("Status: 2.00 Miles Completed");
+            String finishCue = this.coach.generateCue("PT_FINISHED");
+            this.tvPtCoachCue.setText(finishCue);
+        }
+        renderMetrics();
+    }
+
+    private void resetTest() {
+        this.isRunning = false;
+        this.tickHandler.removeCallbacks(this.tickRunnable);
+        this.evaluator = new PtTestEvaluator();
+        this.elapsedSeconds = 0;
+        this.coveredMeters = 0.0;
+        this.btnStartPause.setText(R.string.btn_start);
+        this.tvPtStatus.setText("Status: Ready");
+        this.tvPtCoachCue.setText("Stand by on the starting line, Soldier!");
+        renderMetrics();
+    }
+
+    private void renderMetrics() {
+        String formattedTime = formatSeconds(this.elapsedSeconds);
+        double miles = this.coveredMeters / METERS_PER_MILE;
+        String formattedDistance = String.format(
+                Locale.US,
+                "%.2f / 2.00 miles (%.0f m)",
+                miles,
+                this.coveredMeters);
+
+        this.tvPtElapsed.setText(formattedTime);
+        this.tvPtDistance.setText(formattedDistance);
+    }
+
+    private String formatSeconds(int totalSeconds) {
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+        String result = String.format(Locale.US, "%02d:%02d", minutes, seconds);
+        return result;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\ui\SettingsActivity.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.ui;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import com.armyreadygo.R;
+import com.armyreadygo.db.ArmyReadyGoDbHelper;
+import com.armyreadygo.db.SettingsDao;
+import com.armyreadygo.db.UserProfileRecord;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * SettingsActivity reads and persists veteran profile details and runtime settings
+ * directly in army_ready_go.db via SettingsDao.
+ */
+public class SettingsActivity extends AppCompatActivity {
+    private SettingsDao settingsDao;
+    private EditText etBirthDate;
+    private EditText etSex;
+    private EditText etStandardType;
+    private EditText etActivePlanId;
+    private CheckBox cbAudioCoachEnabled;
+    private TextView tvSettingsStatus;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings);
+
+        ArmyReadyGoDbHelper dbHelper = ArmyReadyGoDbHelper.fromAssets(this);
+        this.settingsDao = new SettingsDao(dbHelper);
+
+        bindViews();
+        loadValuesFromDatabase();
+    }
+
+    private void bindViews() {
+        this.etBirthDate = findViewById(R.id.etBirthDate);
+        this.etSex = findViewById(R.id.etSex);
+        this.etStandardType = findViewById(R.id.etStandardType);
+        this.etActivePlanId = findViewById(R.id.etActivePlanId);
+        this.cbAudioCoachEnabled = findViewById(R.id.cbAudioCoachEnabled);
+        this.tvSettingsStatus = findViewById(R.id.tvSettingsStatus);
+
+        Button btnSave = findViewById(R.id.btnSaveSettings);
+        btnSave.setOnClickListener(view -> saveValuesToDatabase());
+    }
+
+    private void loadValuesFromDatabase() {
+        UserProfileRecord profile = this.settingsDao.getUserProfileRecord();
+        if (profile != null) {
+            this.etBirthDate.setText(profile.getBirthDate());
+            this.etSex.setText(profile.getSex());
+            this.etStandardType.setText(profile.getStandardType());
+        } else {
+            this.etBirthDate.setText("1980-11-20");
+            this.etSex.setText("MALE");
+            this.etStandardType.setText("GENERAL_300");
+        }
+
+        String activePlan = this.settingsDao.getSetting("active_plan_id", "couch_to_2k");
+        boolean audioEnabled = this.settingsDao.getBooleanSetting("audio_coach_enabled", true);
+
+        this.etActivePlanId.setText(activePlan);
+        this.cbAudioCoachEnabled.setChecked(audioEnabled);
+    }
+
+    private void saveValuesToDatabase() {
+        String birthDate = this.etBirthDate.getText().toString().trim();
+        String sex = this.etSex.getText().toString().trim().toUpperCase();
+        String standardType = this.etStandardType.getText().toString().trim().toUpperCase();
+        String activePlanId = this.etActivePlanId.getText().toString().trim();
+        boolean audioEnabled = this.cbAudioCoachEnabled.isChecked();
+
+        UserProfileRecord updatedProfile = new UserProfileRecord(
+                1,
+                birthDate,
+                sex,
+                standardType,
+                85,
+                System.currentTimeMillis());
+
+        Map<String, String> settingsBatch = new LinkedHashMap<>();
+        settingsBatch.put("active_plan_id", activePlanId);
+        settingsBatch.put("audio_coach_enabled", String.valueOf(audioEnabled));
+
+        boolean profileSaved = this.settingsDao.saveUserProfileRecord(updatedProfile);
+        boolean settingsSaved = this.settingsDao.putSettingsBatch(settingsBatch);
+
+        if (profileSaved && settingsSaved) {
+            this.tvSettingsStatus.setText("Saved profile and settings to army_ready_go.db.");
+        } else {
+            this.tvSettingsStatus.setText("ACTION REQUIRED: Failed to save settings to SQLite.");
+        }
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\ui\WorkoutActivity.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.ui;
+
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import com.armyreadygo.R;
+import com.armyreadygo.WorkoutScheduler;
+import com.armyreadygo.coachaudio.DrillSergeantCoach;
+import com.armyreadygo.db.ArmyReadyGoDbHelper;
+import com.armyreadygo.db.SettingsDao;
+import com.armyreadygo.gpsapi.GpsSample;
+import com.armyreadygo.gpsapi.RollingPaceTracker;
+import java.util.Locale;
+
+/**
+ * WorkoutActivity runs interval workouts using WorkoutScheduler, RollingPaceTracker,
+ * and DrillSergeantCoach, reading the active plan from SQLite SettingsDao.
+ */
+public class WorkoutActivity extends AppCompatActivity {
+    private static final int DEFAULT_BLOCK_DURATION_SEC = 300;
+    private static final double DEFAULT_TARGET_PACE_MIN_PER_MILE = 12.5;
+
+    private TextView tvWorkoutPlanLabel;
+    private TextView tvWorkoutBlockTitle;
+    private TextView tvWorkoutCountdown;
+    private TextView tvWorkoutPace;
+    private TextView tvWorkoutCoachCue;
+    private Button btnStartPause;
+
+    private WorkoutScheduler scheduler;
+    private RollingPaceTracker paceTracker;
+    private DrillSergeantCoach coach;
+    private Handler tickHandler;
+    private Runnable tickRunnable;
+
+    private boolean isRunning;
+    private int secondsRemaining;
+    private double simulatedDistanceMeters;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_workout);
+
+        ArmyReadyGoDbHelper dbHelper = ArmyReadyGoDbHelper.fromAssets(this);
+        SettingsDao settingsDao = new SettingsDao(dbHelper);
+        String activePlanId = settingsDao.getSetting("active_plan_id", "couch_to_2k");
+        int rollingWindowSec = settingsDao.getIntSetting("gps_rolling_window_sec", 5);
+
+        this.scheduler = new WorkoutScheduler();
+        this.paceTracker = new RollingPaceTracker(rollingWindowSec);
+        this.coach = new DrillSergeantCoach();
+        this.tickHandler = new Handler(Looper.getMainLooper());
+        this.isRunning = false;
+        this.secondsRemaining = DEFAULT_BLOCK_DURATION_SEC;
+        this.simulatedDistanceMeters = 0.0;
+
+        bindViews(activePlanId);
+        configureTickLoop();
+        renderState();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        this.tickHandler.removeCallbacks(this.tickRunnable);
+    }
+
+    private void bindViews(String activePlanId) {
+        this.tvWorkoutPlanLabel = findViewById(R.id.tvWorkoutPlanLabel);
+        this.tvWorkoutBlockTitle = findViewById(R.id.tvWorkoutBlockTitle);
+        this.tvWorkoutCountdown = findViewById(R.id.tvWorkoutCountdown);
+        this.tvWorkoutPace = findViewById(R.id.tvWorkoutPace);
+        this.tvWorkoutCoachCue = findViewById(R.id.tvWorkoutCoachCue);
+        this.btnStartPause = findViewById(R.id.btnWorkoutStartPause);
+        Button btnReset = findViewById(R.id.btnWorkoutReset);
+
+        this.tvWorkoutPlanLabel.setText("Active Plan: " + activePlanId);
+        this.btnStartPause.setOnClickListener(view -> toggleStartPause());
+        btnReset.setOnClickListener(view -> resetWorkout());
+    }
+
+    private void configureTickLoop() {
+        this.tickRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (isRunning) {
+                    advanceOneSecond();
+                    if (isRunning) {
+                        tickHandler.postDelayed(this, 1000L);
+                    }
+                }
+            }
+        };
+    }
+
+    private void toggleStartPause() {
+        if (this.isRunning) {
+            this.isRunning = false;
+            this.tickHandler.removeCallbacks(this.tickRunnable);
+            this.btnStartPause.setText(R.string.btn_start);
+        } else {
+            this.isRunning = true;
+            this.btnStartPause.setText(R.string.btn_pause);
+            String startCue = this.coach.generateCue("WARMUP_START");
+            this.tvWorkoutCoachCue.setText(startCue);
+            this.tickHandler.postDelayed(this.tickRunnable, 1000L);
+        }
+    }
+
+    private void advanceOneSecond() {
+        int previousBlock = this.scheduler.getCurrentBlockIndex();
+        this.scheduler.tick(DEFAULT_BLOCK_DURATION_SEC);
+        int currentBlock = this.scheduler.getCurrentBlockIndex();
+
+        if (currentBlock != previousBlock) {
+            this.secondsRemaining = DEFAULT_BLOCK_DURATION_SEC;
+        } else if (this.secondsRemaining > 0) {
+            this.secondsRemaining--;
+        }
+
+        this.simulatedDistanceMeters += 2.2;
+        GpsSample sample = new GpsSample(
+                System.currentTimeMillis(),
+                0.0,
+                0.0,
+                2.2,
+                this.simulatedDistanceMeters);
+        boolean slowdownDetected = this.paceTracker.addSample(
+                sample,
+                DEFAULT_TARGET_PACE_MIN_PER_MILE);
+        if (slowdownDetected) {
+            String warning = this.coach.generateCue("SLOWDOWN_WARNING");
+            if (!warning.isEmpty()) {
+                this.tvWorkoutCoachCue.setText(warning);
+            }
+        }
+        renderState();
+    }
+
+    private void resetWorkout() {
+        this.isRunning = false;
+        this.tickHandler.removeCallbacks(this.tickRunnable);
+        this.scheduler = new WorkoutScheduler();
+        this.secondsRemaining = DEFAULT_BLOCK_DURATION_SEC;
+        this.simulatedDistanceMeters = 0.0;
+        this.btnStartPause.setText(R.string.btn_start);
+        this.tvWorkoutCoachCue.setText("Press Start to begin interval training.");
+        renderState();
+    }
+
+    private void renderState() {
+        int blockNumber = this.scheduler.getCurrentBlockIndex() + 1;
+        this.tvWorkoutBlockTitle.setText("BLOCK #" + blockNumber);
+        this.tvWorkoutCountdown.setText(formatSeconds(this.secondsRemaining));
+
+        double rollingPace = this.paceTracker.calculateRollingPaceMinutesPerMile();
+        String paceText = String.format(Locale.US, "Rolling Pace: %.2f min/mi", rollingPace);
+        this.tvWorkoutPace.setText(paceText);
+    }
+
+    private String formatSeconds(int totalSeconds) {
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+        String result = String.format(Locale.US, "%02d:%02d", minutes, seconds);
+        return result;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\UserProfile.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo;
+
+/**
+ * UserProfile manages veteran demographic data, fitness standards,
+ * exact age resolution on session dates, active AFT bracket lookup,
+ * and maximum heart rate guardrails.
+ */
+public class UserProfile {
+    private String birthDate;
+    private String sex;
+    private String standardType;
+
+    /**
+     * Constructs a UserProfile with default Army veteran settings (Born Nov 20, 1980, Male, General 300).
+     */
+    public UserProfile() {
+        this.birthDate = "1980-11-20";
+        this.sex = "MALE";
+        this.standardType = "GENERAL_300";
+    }
+
+    /**
+     * Constructs a UserProfile with specified parameters.
+     */
+    public UserProfile(String birthDate, String sex, String standardType) {
+        this.birthDate = birthDate;
+        this.sex = sex;
+        this.standardType = standardType;
+    }
+
+    /**
+     * Gets the birth date string (YYYY-MM-DD).
+     */
+    public String getBirthDate() {
+        String configuredBirthDate = this.birthDate;
+        return configuredBirthDate;
+    }
+
+    /**
+     * Gets the biological sex.
+     */
+    public String getSex() {
+        String configuredSex = this.sex;
+        return configuredSex;
+    }
+
+    /**
+     * Gets the fitness standard type.
+     */
+    public String getStandardType() {
+        String configuredStandard = this.standardType;
+        return configuredStandard;
+    }
+
+    /**
+     * Computes exact chronological age on a given session date in milliseconds.
+     */
+    public int calculateAge(long sessionDateMillis) {
+        long birthTimestamp = java.time.LocalDate.parse(this.birthDate)
+                .atStartOfDay(java.time.ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli();
+        long diffMillis = sessionDateMillis - birthTimestamp;
+        double millisPerYear = 365.25 * 24.0 * 60.0 * 60.0 * 1000.0;
+        double calculatedAgeFloat = diffMillis / millisPerYear;
+        int exactAge = (int) Math.floor(calculatedAgeFloat);
+        int finalAge = exactAge;
+        return finalAge;
+    }
+
+    /**
+     * Calculates estimated max heart rate using formula: 208 - (0.7 * age).
+     */
+    public int calculateMaxHeartRate(long sessionDateMillis) {
+        int currentAge = calculateAge(sessionDateMillis);
+        double maxHrFloat = 208.0 - (0.7 * (double) currentAge);
+        int calculatedMaxHr = (int) Math.round(maxHrFloat);
+        int finalMaxHr = calculatedMaxHr;
+        return finalMaxHr;
+    }
+
+    /**
+     * Calculates HR ceiling guardrail (85% of max HR).
+     */
+    public int calculateHrCeiling(long sessionDateMillis) {
+        int maxHr = calculateMaxHeartRate(sessionDateMillis);
+        double ceilingFloat = (double) maxHr * 0.85;
+        int calculatedCeiling = (int) Math.round(ceilingFloat);
+        int finalCeiling = calculatedCeiling;
+        return finalCeiling;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\WorkoutScheduler.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo;
+
+/**
+ * WorkoutScheduler manages the progression through workout blocks in a JSON training plan.
+ */
+public class WorkoutScheduler {
+    private int currentBlockIndex;
+    private int secondsElapsedInBlock;
+    private boolean isCompleted;
+
+    public WorkoutScheduler() {
+        this.currentBlockIndex = 0;
+        this.secondsElapsedInBlock = 0;
+        this.isCompleted = false;
+    }
+
+    /**
+     * Advances the workout timer by one second and checks block completion.
+     */
+    public boolean tick(int blockDurationSeconds) {
+        if (this.isCompleted) {
+            boolean completedStatus = true;
+            return completedStatus;
+        }
+
+        this.secondsElapsedInBlock++;
+        if (this.secondsElapsedInBlock >= blockDurationSeconds) {
+            this.secondsElapsedInBlock = 0;
+            this.currentBlockIndex++;
+        }
+
+        boolean currentCompletedStatus = this.isCompleted;
+        return currentCompletedStatus;
+    }
+
+    /**
+     * Gets current block index.
+     */
+    public int getCurrentBlockIndex() {
+        int index = this.currentBlockIndex;
+        return index;
+    }
+
+    /**
+     * Gets completion status.
+     */
+    public boolean getIsCompleted() {
+        boolean completed = this.isCompleted;
+        return completed;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\java\com\armyreadygo\WorkoutSessionController.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo;
+
+/**
+ * WorkoutSessionController orchestrates active workout and PT test sessions,
+ * telemetry data streams, and persistence coordination.
+ */
+public class WorkoutSessionController {
+    private String sessionType;
+    private long startTimeMillis;
+    private boolean isActive;
+
+    public WorkoutSessionController(String sessionType) {
+        this.sessionType = sessionType;
+        this.startTimeMillis = System.currentTimeMillis();
+        this.isActive = true;
+    }
+
+    /**
+     * Ends the active workout session.
+     */
+    public void endSession() {
+        this.isActive = false;
+    }
+
+    /**
+     * Gets session active status.
+     */
+    public boolean getIsActive() {
+        boolean active = this.isActive;
+        return active;
+    }
+
+    /**
+     * Gets session type.
+     */
+    public String getSessionType() {
+        String type = this.sessionType;
+        return type;
+    }
+}
+
+
+================================================================================
+FILE: app\src\main\res\drawable\ic_launcher_shield.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M12,2L4,5v6.09c0,5.05 3.41,9.76 8,10.91c4.59,-1.15 8,-5.86 8,-10.91V5L12,2z" />
+    <path
+        android:fillColor="#0C0A09"
+        android:pathData="M10.5,14.5l-2.5,-2.5l1.41,-1.41L10.5,11.67l4.09,-4.08L16,9L10.5,14.5z" />
+</vector>
+
+
+================================================================================
+FILE: app\src\main\res\layout\activity_main.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/arg_bg_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvAppTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="@string/app_name"
+            android:textColor="@color/arg_emerald"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/subtitle_dashboard"
+            android:textColor="@color/arg_text_secondary"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@color/arg_surface"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="ACTIVE PROFILE (SQLITE)"
+                android:textColor="@color/arg_emerald"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvProfileSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:text="Loading profile..."
+                android:textColor="@color/arg_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvHrGuardrails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="Max HR: -- BPM | Safe Ceiling: -- BPM"
+                android:textColor="@color/arg_amber"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvActivePlan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="Active Plan: --"
+                android:textColor="@color/arg_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnLaunchPtTest"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/arg_emerald"
+            android:fontFamily="monospace"
+            android:text="@string/btn_start_pt_test"
+            android:textColor="@color/arg_bg_dark"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnLaunchWorkout"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/arg_surface"
+            android:fontFamily="monospace"
+            android:text="@string/btn_start_workout"
+            android:textColor="@color/arg_text_primary" />
+
+        <Button
+            android:id="@+id/btnLaunchSettings"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/arg_surface"
+            android:fontFamily="monospace"
+            android:text="@string/btn_settings"
+            android:textColor="@color/arg_text_primary" />
+
+    </LinearLayout>
+</ScrollView>
+
+
+================================================================================
+FILE: app\src\main\res\layout\activity_pt_test.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/arg_bg_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="@string/title_pt_test"
+            android:textColor="@color/arg_emerald"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/arg_surface"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="ELAPSED TIME"
+                android:textColor="@color/arg_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvPtElapsed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="00:00"
+                android:textColor="@color/arg_text_primary"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPtDistance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:text="0.00 / 2.00 miles (0 m)"
+                android:textColor="@color/arg_emerald"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvPtStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="Status: Ready"
+                android:textColor="@color/arg_amber"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/arg_surface"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="DRILL SERGEANT COACH"
+                android:textColor="@color/arg_emerald"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPtCoachCue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="Stand by on the starting line, Soldier!"
+                android:textColor="@color/arg_text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPtStartPause"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/arg_emerald"
+                android:fontFamily="monospace"
+                android:text="@string/btn_start"
+                android:textColor="@color/arg_bg_dark"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnPtReset"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/arg_surface"
+                android:fontFamily="monospace"
+                android:text="@string/btn_reset"
+                android:textColor="@color/arg_text_primary" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
+
+
+================================================================================
+FILE: app\src\main\res\layout\activity_settings.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/arg_bg_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="@string/title_settings"
+            android:textColor="@color/arg_emerald"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="monospace"
+            android:text="DATE OF BIRTH (YYYY-MM-DD)"
+            android:textColor="@color/arg_text_secondary"
+            android:textSize="11sp" />
+
+        <EditText
+            android:id="@+id/etBirthDate"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:background="@color/arg_surface"
+            android:fontFamily="monospace"
+            android:hint="1980-11-20"
+            android:inputType="text"
+            android:padding="12dp"
+            android:textColor="@color/arg_text_primary"
+            android:textColorHint="@color/arg_text_secondary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="monospace"
+            android:text="SEX (MALE / FEMALE)"
+            android:textColor="@color/arg_text_secondary"
+            android:textSize="11sp" />
+
+        <EditText
+            android:id="@+id/etSex"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:background="@color/arg_surface"
+            android:fontFamily="monospace"
+            android:hint="MALE"
+            android:inputType="textCapCharacters"
+            android:padding="12dp"
+            android:textColor="@color/arg_text_primary"
+            android:textColorHint="@color/arg_text_secondary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="monospace"
+            android:text="AFT STANDARD (GENERAL_300 / COMBAT_350)"
+            android:textColor="@color/arg_text_secondary"
+            android:textSize="11sp" />
+
+        <EditText
+            android:id="@+id/etStandardType"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:background="@color/arg_surface"
+            android:fontFamily="monospace"
+            android:hint="GENERAL_300"
+            android:inputType="textCapCharacters"
+            android:padding="12dp"
+            android:textColor="@color/arg_text_primary"
+            android:textColorHint="@color/arg_text_secondary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="monospace"
+            android:text="ACTIVE WORKOUT PLAN ID"
+            android:textColor="@color/arg_text_secondary"
+            android:textSize="11sp" />
+
+        <EditText
+            android:id="@+id/etActivePlanId"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:background="@color/arg_surface"
+            android:fontFamily="monospace"
+            android:hint="couch_to_2k"
+            android:inputType="text"
+            android:padding="12dp"
+            android:textColor="@color/arg_text_primary"
+            android:textColorHint="@color/arg_text_secondary" />
+
+        <CheckBox
+            android:id="@+id/cbAudioCoachEnabled"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="monospace"
+            android:text="Enable Drill Sergeant Voice Coach"
+            android:textColor="@color/arg_text_primary" />
+
+        <Button
+            android:id="@+id/btnSaveSettings"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/arg_emerald"
+            android:fontFamily="monospace"
+            android:text="@string/btn_save_settings"
+            android:textColor="@color/arg_bg_dark"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSettingsStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="monospace"
+            android:textColor="@color/arg_emerald"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</ScrollView>
+
+
+================================================================================
+FILE: app\src\main\res\layout\activity_workout.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/arg_bg_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="@string/title_workout"
+            android:textColor="@color/arg_emerald"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvWorkoutPlanLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="monospace"
+            android:text="Plan: couch_to_2k"
+            android:textColor="@color/arg_text_secondary"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/arg_surface"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvWorkoutBlockTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="BLOCK #1"
+                android:textColor="@color/arg_emerald"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvWorkoutCountdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="05:00"
+                android:textColor="@color/arg_text_primary"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvWorkoutPace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace"
+                android:text="Rolling Pace: -- min/mi"
+                android:textColor="@color/arg_amber"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/arg_surface"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="DRILL SERGEANT COACH"
+                android:textColor="@color/arg_emerald"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvWorkoutCoachCue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="Press Start to begin interval training."
+                android:textColor="@color/arg_text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnWorkoutStartPause"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/arg_emerald"
+                android:fontFamily="monospace"
+                android:text="@string/btn_start"
+                android:textColor="@color/arg_bg_dark"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnWorkoutReset"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/arg_surface"
+                android:fontFamily="monospace"
+                android:text="@string/btn_reset"
+                android:textColor="@color/arg_text_primary" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
+
+
+================================================================================
+FILE: app\src\main\res\values\colors.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="arg_bg_dark">#0C0A09</color>
+    <color name="arg_surface">#1C1917</color>
+    <color name="arg_surface_border">#292524</color>
+    <color name="arg_emerald">#10B981</color>
+    <color name="arg_emerald_dark">#065F46</color>
+    <color name="arg_amber">#F59E0B</color>
+    <color name="arg_rose">#F43F5E</color>
+    <color name="arg_text_primary">#F5F5F4</color>
+    <color name="arg_text_secondary">#A8A29E</color>
+</resources>
+
+
+================================================================================
+FILE: app\src\main\res\values\strings.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ArmyReadyGo</string>
+    <string name="subtitle_dashboard">AFT Running Coach &amp; 2-Mile PT Test Simulator</string>
+    <string name="btn_start_pt_test">Start 2-Mile PT Test</string>
+    <string name="btn_start_workout">Start Training Workout</string>
+    <string name="btn_settings">Profile &amp; Settings</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_save_settings">Save to SQLite</string>
+    <string name="title_pt_test">Official AFT 2-Mile PT Test</string>
+    <string name="title_workout">Interval Training Runner</string>
+    <string name="title_settings">Profile &amp; App Settings</string>
+</resources>
+
+
+================================================================================
+FILE: app\src\main\res\values\themes.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ArmyReadyGo" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/arg_emerald</item>
+        <item name="colorPrimaryDark">@color/arg_bg_dark</item>
+        <item name="colorAccent">@color/arg_emerald</item>
+        <item name="android:windowBackground">@color/arg_bg_dark</item>
+        <item name="android:statusBarColor">@color/arg_bg_dark</item>
+    </style>
+</resources>
+
+
+================================================================================
+FILE: app\src\test\java\com\armyreadygo\config\StartupConfigTest.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.config;
+
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+/**
+ * Unit tests for StartupConfig bootstrap properties parsing and validation.
+ */
+public class StartupConfigTest {
+
+    @Test
+    public void testLoadValidBootstrapProperties() {
+        String sampleProps = "db.name=army_ready_go.db\n"
+                + "db.version=2\n"
+                + "db.foreign.keys.enabled=true\n"
+                + "db.seed.enabled=true\n"
+                + "db.seed.asset.path=sql/seed_defaults.sql\n"
+                + "startup.default.plan.id=aft_2mile_prep\n"
+                + "logging.level=DEBUG\n";
+
+        InputStream stream = new ByteArrayInputStream(sampleProps.getBytes(StandardCharsets.UTF_8));
+        StartupConfig config = StartupConfig.loadFromStream(stream);
+
+        assertEquals("army_ready_go.db", config.getDatabaseName());
+        assertEquals(2, config.getDatabaseVersion());
+        assertTrue(config.isForeignKeysEnabled());
+        assertTrue(config.isSeedEnabled());
+        assertEquals("sql/seed_defaults.sql", config.getSeedAssetPath());
+        assertEquals("aft_2mile_prep", config.getDefaultPlanId());
+        assertEquals("DEBUG", config.getLoggingLevel());
+    }
+
+    @Test
+    public void testFallbackDefaultsWhenPropertiesEmpty() {
+        InputStream stream = new ByteArrayInputStream("".getBytes(StandardCharsets.UTF_8));
+        StartupConfig config = StartupConfig.loadFromStream(stream);
+
+        assertEquals("army_ready_go.db", config.getDatabaseName());
+        assertEquals(2, config.getDatabaseVersion());
+        assertTrue(config.isForeignKeysEnabled());
+        assertTrue(config.isSeedEnabled());
+        assertEquals("couch_to_2k", config.getDefaultPlanId());
+    }
+
+    @Test
+    public void testDisableSeedFlagIsRespected() {
+        String sampleProps = "db.seed.enabled=false\n";
+        InputStream stream = new ByteArrayInputStream(sampleProps.getBytes(StandardCharsets.UTF_8));
+        StartupConfig config = StartupConfig.loadFromStream(stream);
+
+        assertFalse(config.isSeedEnabled());
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void testInvalidDatabaseVersionThrowsActionableError() {
+        String badProps = "db.version=not_a_number\n";
+        InputStream stream = new ByteArrayInputStream(badProps.getBytes(StandardCharsets.UTF_8));
+        StartupConfig.loadFromStream(stream);
+    }
+}
+
+
+================================================================================
+FILE: app\src\test\java\com\armyreadygo\UserProfileTest.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+/**
+ * JUnit test for UserProfile age and max HR calculations.
+ */
+public class UserProfileTest {
+
+    @Test
+    public void testCalculateAgeAndMaxHr() {
+        UserProfile profile = new UserProfile("1980-11-20", "MALE", "GENERAL_300");
+        long sessionDateMillis = java.time.LocalDate.parse("2026-12-08")
+                .atStartOfDay(java.time.ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli();
+
+        int age = profile.calculateAge(sessionDateMillis);
+        assertEquals(46, age);
+
+        int maxHr = profile.calculateMaxHeartRate(sessionDateMillis);
+        assertEquals(176, maxHr);
+    }
+}
+
+
+================================================================================
+FILE: build.gradle.kts
+================================================================================
+plugins {
+    id("com.android.application") version "8.5.0" apply false
+    id("com.android.library") version "8.5.0" apply false
+}
+
+
+================================================================================
+FILE: coach-audio\build.gradle.kts
+================================================================================
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace = "com.armyreadygo.coachaudio"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 28
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation(libs.androidx.core)
+    testImplementation(libs.junit)
+}
+
+
+================================================================================
+FILE: coach-audio\src\main\java\com\armyreadygo\coachaudio\DrillSergeantCoach.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.coachaudio;
+
+/**
+ * DrillSergeantCoach generates tactical audio coaching cues with Drill Sergeant phrasing.
+ */
+public class DrillSergeantCoach {
+    private long lastAlertTimestamp;
+    private long alertCooldownMillis;
+
+    public DrillSergeantCoach() {
+        this.lastAlertTimestamp = 0L;
+        this.alertCooldownMillis = 15000L;
+    }
+
+    /**
+     * Generates coaching message based on trigger type.
+     */
+    public String generateCue(String triggerType) {
+        long currentTime = System.currentTimeMillis();
+        long timeSinceLast = currentTime - this.lastAlertTimestamp;
+
+        if (timeSinceLast < this.alertCooldownMillis && triggerType.equals("SLOWDOWN_WARNING")) {
+            String emptyCue = "";
+            return emptyCue;
+        }
+
+        this.lastAlertTimestamp = currentTime;
+        String message = "Move, Soldier! Maintain your battle rhythm!";
+
+        if (triggerType.equals("WARMUP_START")) {
+            message = "Listen up! Formations, march! Easy warm-up pace, loosen those legs!";
+        } else if (triggerType.equals("SLOWDOWN_WARNING")) {
+            message = "Private! You are falling behind the passing line! Pick up those boots!";
+        } else if (triggerType.equals("PT_FINISHED")) {
+            message = "Hooah! Two miles completed! Outstanding discipline!";
+        }
+
+        String finalMessage = message;
+        return finalMessage;
+    }
+}
+
+
+================================================================================
+FILE: gps-api\build.gradle.kts
+================================================================================
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace = "com.armyreadygo.gpsapi"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 28
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation(libs.play.services.location)
+    testImplementation(libs.junit)
+}
+
+
+================================================================================
+FILE: gps-api\src\main\java\com\armyreadygo\gpsapi\GpsSample.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.gpsapi;
+
+/**
+ * GpsSample represents a single geographic location telemetry sample.
+ */
+public class GpsSample {
+    private long timestampMillis;
+    private double latitude;
+    private double longitude;
+    private double speedMetersPerSec;
+    private double cumulativeDistanceMeters;
+
+    public GpsSample(long timestampMillis, double latitude, double longitude, double speedMetersPerSec, double cumulativeDistanceMeters) {
+        this.timestampMillis = timestampMillis;
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.speedMetersPerSec = speedMetersPerSec;
+        this.cumulativeDistanceMeters = cumulativeDistanceMeters;
+    }
+
+    public long getTimestampMillis() {
+        long timestamp = this.timestampMillis;
+        return timestamp;
+    }
+
+    public double getLatitude() {
+        double lat = this.latitude;
+        return lat;
+    }
+
+    public double getLongitude() {
+        double lon = this.longitude;
+        return lon;
+    }
+
+    public double getSpeedMetersPerSec() {
+        double speed = this.speedMetersPerSec;
+        return speed;
+    }
+
+    public double getCumulativeDistanceMeters() {
+        double distance = this.cumulativeDistanceMeters;
+        return distance;
+    }
+}
+
+
+================================================================================
+FILE: gps-api\src\main\java\com\armyreadygo\gpsapi\RollingPaceTracker.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.gpsapi;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * RollingPaceTracker calculates smoothed rolling pace over a sliding time window.
+ */
+public class RollingPaceTracker {
+    private List<GpsSample> samples;
+    private int windowSizeSeconds;
+    private int consecutiveSlowdownCount;
+
+    public RollingPaceTracker(int windowSizeSeconds) {
+        this.samples = new ArrayList<>();
+        this.windowSizeSeconds = windowSizeSeconds;
+        this.consecutiveSlowdownCount = 0;
+    }
+
+    /**
+     * Adds a GPS sample and checks for pace slowdown.
+     */
+    public boolean addSample(GpsSample sample, double targetPaceMinPerMile) {
+        this.samples.add(sample);
+        long cutoffTime = sample.getTimestampMillis() - (this.windowSizeSeconds * 1000L);
+
+        List<GpsSample> filtered = new ArrayList<>();
+        for (int i = 0; i < this.samples.size(); i++) {
+            GpsSample existing = this.samples.get(i);
+            if (existing.getTimestampMillis() >= cutoffTime) {
+                filtered.add(existing);
+            }
+        }
+        this.samples = filtered;
+
+        double currentPace = calculateRollingPaceMinutesPerMile();
+        boolean isSlow = currentPace > (targetPaceMinPerMile * 1.05);
+
+        if (isSlow) {
+            this.consecutiveSlowdownCount++;
+        } else {
+            this.consecutiveSlowdownCount = 0;
+        }
+
+        boolean slowdownTriggered = this.consecutiveSlowdownCount >= 3;
+        boolean finalTrigger = slowdownTriggered;
+        return finalTrigger;
+    }
+
+    /**
+     * Calculates rolling pace in minutes per mile.
+     */
+    public double calculateRollingPaceMinutesPerMile() {
+        if (this.samples.size() < 2) {
+            double defaultPace = 10.0;
+            return defaultPace;
+        }
+
+        GpsSample first = this.samples.get(0);
+        GpsSample last = this.samples.get(this.samples.size() - 1);
+
+        double distanceDelta = last.getCumulativeDistanceMeters() - first.getCumulativeDistanceMeters();
+        if (distanceDelta <= 0.5) {
+            double staticPace = 20.0;
+            return staticPace;
+        }
+
+        long timeDeltaMillis = last.getTimestampMillis() - first.getTimestampMillis();
+        double timeDeltaSeconds = (double) timeDeltaMillis / 1000.0;
+        if (timeDeltaSeconds <= 0.0) {
+            double zeroTimePace = 10.0;
+            return zeroTimePace;
+        }
+
+        double metersPerSec = distanceDelta / timeDeltaSeconds;
+        double milesPerHour = metersPerSec * 2.23694;
+        double calculatedPace = 60.0 / milesPerHour;
+
+        double finalPace = calculatedPace;
+        return finalPace;
+    }
+}
+
+
+================================================================================
+FILE: gradle.properties
+================================================================================
+android.useAndroidX=true
+android.nonTransitiveRClass=true
+android.suppressUnsupportedCompileSdk=36
+
+
+
+================================================================================
+FILE: gradle\libs.versions.toml
+================================================================================
+[versions]
+agp = "8.3.0"
+junit = "4.13.2"
+playServicesLocation = "21.2.0"
+playServicesWearable = "18.1.0"
+playServicesMaps = "18.2.0"
+healthServicesClient = "1.1.0-alpha03"
+androidxCore = "1.12.0"
+appcompat = "1.6.1"
+
+[libraries]
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-core = { group = "androidx.core", name = "core", version.ref = "androidxCore" }
+appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
+play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }
+play-services-maps = { group = "com.google.android.gms", name = "play-services-maps", version.ref = "playServicesMaps" }
+health-services-client = { group = "androidx.health", name = "health-services-client", version.ref = "healthServicesClient" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+
+
+================================================================================
+FILE: gradle\wrapper\gradle-wrapper.properties
+================================================================================
+#Thu Dec 10 18:16:47 EST 2026
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.7-bin.zip
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+org.gradle.java.home=C:/Users/stokesr/.jdks/ms-21.0.7
+
+================================================================================
+FILE: gradlew.bat
+================================================================================
+@rem
+@rem Copyright 2015 the original author or authors.
+@rem
+@rem Licensed under the Apache License, Version 2.0 (the "License");
+@rem you may not use this file except in compliance with the License.
+@rem You may obtain a copy of the License at
+@rem
+@rem      https://www.apache.org/licenses/LICENSE-2.0
+@rem
+@rem Unless required by applicable law or agreed to in writing, software
+@rem distributed under the License is distributed on an "AS IS" BASIS,
+@rem WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+@rem See the License for the specific language governing permissions and
+@rem limitations under the License.
+@rem
+@rem SPDX-License-Identifier: Apache-2.0
+@rem
+
+@if "%DEBUG%"=="" @echo off
+@rem ##########################################################################
+@rem
+@rem  gradlew startup script for Windows
+@rem
+@rem ##########################################################################
+
+@rem Set local scope for the variables, and ensure extensions are enabled
+setlocal EnableExtensions
+
+set DIRNAME=%~dp0
+if "%DIRNAME%"=="" set DIRNAME=.
+@rem This is normally unused
+set APP_BASE_NAME=%~n0
+set APP_HOME=%DIRNAME%
+
+@rem Resolve any "." and ".." in APP_HOME to make it shorter.
+for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
+
+@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
+
+@rem Find java.exe
+if defined JAVA_HOME goto findJavaFromJavaHome
+
+set JAVA_EXE=java.exe
+%JAVA_EXE% -version >NUL 2>&1
+if %ERRORLEVEL% equ 0 goto execute
+
+echo. 1>&2
+echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH. 1>&2
+echo. 1>&2
+echo Please set the JAVA_HOME variable in your environment to match the 1>&2
+echo location of your Java installation. 1>&2
+
+"%COMSPEC%" /c exit 1
+
+:findJavaFromJavaHome
+set JAVA_HOME=%JAVA_HOME:"=%
+set JAVA_EXE=%JAVA_HOME%/bin/java.exe
+
+if exist "%JAVA_EXE%" goto execute
+
+echo. 1>&2
+echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME% 1>&2
+echo. 1>&2
+echo Please set the JAVA_HOME variable in your environment to match the 1>&2
+echo location of your Java installation. 1>&2
+
+"%COMSPEC%" /c exit 1
+
+:execute
+@rem Setup the command line
+
+
+
+@rem Execute gradlew
+@rem endlocal doesn't take effect until after the line is parsed and variables are expanded
+@rem which allows us to clear the local environment before executing the java command
+endlocal & "%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" %* & call :exitWithErrorLevel
+
+:exitWithErrorLevel
+@rem Use "%COMSPEC%" /c exit to allow operators to work properly in scripts
+"%COMSPEC%" /c exit %ERRORLEVEL%
+
+
+================================================================================
+FILE: hr-api\build.gradle.kts
+================================================================================
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace = "com.armyreadygo.hrapi"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 28
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation(libs.play.services.wearable)
+    testImplementation(libs.junit)
+}
+
+
+================================================================================
+FILE: hr-api\src\main\java\com\armyreadygo\hrapi\HrSample.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.hrapi;
+
+/**
+ * HrSample represents a heart rate telemetry sample in beats per minute.
+ */
+public class HrSample {
+    private long timestampMillis;
+    private int bpm;
+
+    public HrSample(long timestampMillis, int bpm) {
+        this.timestampMillis = timestampMillis;
+        this.bpm = bpm;
+    }
+
+    public long getTimestampMillis() {
+        long timestamp = this.timestampMillis;
+        return timestamp;
+    }
+
+    public int getBpm() {
+        int heartRate = this.bpm;
+        return heartRate;
+    }
+}
+
+
+================================================================================
+FILE: local.properties
+================================================================================
+## This file must *NOT* be checked into Version Control Systems,
+# as it contains information specific to your local configuration.
+#
+# Location of the SDK. This is only used by Gradle.
+# For customization when using a Version Control System, please read the
+# header note.
+#Thu Dec 10 18:09:54 EST 2026
+sdk.dir=C\:\\Users\\stokesr\\AppData\\Local\\Android\\Sdk
+
+
+================================================================================
+FILE: settings.gradle.kts
+================================================================================
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url = uri("https://maven.google.com") }
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("https://maven.google.com") }
+    }
+}
+
+rootProject.name = "ArmyReadyGo"
+include(":app")
+include(":wear")
+include(":gps-api")
+include(":hr-api")
+include(":coach-audio")
+
+
+================================================================================
+FILE: wear\build.gradle.kts
+================================================================================
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace = "com.armyreadygo.wear"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.armyreadygo"
+        minSdk = 30
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0-MVP"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation(project(":gps-api"))
+    implementation(project(":hr-api"))
+    implementation(project(":coach-audio"))
+
+    implementation(libs.health.services.client)
+    implementation(libs.play.services.wearable)
+
+    testImplementation(libs.junit)
+}
+
+
+================================================================================
+FILE: wear\src\main\AndroidManifest.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_shield"
+        android:label="@string/wear_app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault">
+
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="true" />
+
+        <activity
+            android:name=".ui.WearMainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
+
+
+================================================================================
+FILE: wear\src\main\java\com\armyreadygo\wear\ui\WearMainActivity.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.wear.ui;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import com.armyreadygo.wear.R;
+import com.armyreadygo.wear.WatchWorkoutService;
+
+/**
+ * WearMainActivity is the standalone Wear OS launcher screen for ArmyReadyGo.
+ */
+public class WearMainActivity extends Activity {
+    private WatchWorkoutService workoutService;
+    private TextView tvWearStatus;
+    private TextView tvWearHr;
+    private Button btnWearToggle;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_wear_main);
+
+        this.workoutService = new WatchWorkoutService();
+        bindViews();
+        renderWatchState();
+    }
+
+    private void bindViews() {
+        this.tvWearStatus = findViewById(R.id.tvWearStatus);
+        this.tvWearHr = findViewById(R.id.tvWearHr);
+        this.btnWearToggle = findViewById(R.id.btnWearToggle);
+
+        this.btnWearToggle.setOnClickListener(view -> toggleWatchWorkout());
+    }
+
+    private void toggleWatchWorkout() {
+        if (this.workoutService.getIsWorkoutActive()) {
+            this.workoutService.stopExercise();
+        } else {
+            this.workoutService.startExercise();
+        }
+        renderWatchState();
+    }
+
+    private void renderWatchState() {
+        if (this.workoutService.getIsWorkoutActive()) {
+            this.tvWearStatus.setText("RUNNING");
+            this.tvWearHr.setText("HR: ACTIVE");
+            this.btnWearToggle.setText(R.string.wear_btn_stop);
+        } else {
+            this.tvWearStatus.setText("READY");
+            this.tvWearHr.setText("HR: -- BPM");
+            this.btnWearToggle.setText(R.string.wear_btn_start);
+        }
+    }
+}
+
+
+================================================================================
+FILE: wear\src\main\java\com\armyreadygo\wear\WatchWorkoutService.java
+================================================================================
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.armyreadygo.wear;
+
+/**
+ * WatchWorkoutService handles standalone Wear OS workout execution using Android Health Services.
+ */
+public class WatchWorkoutService {
+    private boolean isWorkoutActive;
+
+    public WatchWorkoutService() {
+        this.isWorkoutActive = false;
+    }
+
+    /**
+     * Starts standalone watch exercise session.
+     */
+    public void startExercise() {
+        this.isWorkoutActive = true;
+    }
+
+    /**
+     * Stops standalone watch exercise session.
+     */
+    public void stopExercise() {
+        this.isWorkoutActive = false;
+    }
+
+    /**
+     * Gets workout active status.
+     */
+    public boolean getIsWorkoutActive() {
+        boolean active = this.isWorkoutActive;
+        return active;
+    }
+}
+
+
+================================================================================
+FILE: wear\src\main\res\drawable\ic_launcher_shield.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M12,2L4,5v6.09c0,5.05 3.41,9.76 8,10.91c4.59,-1.15 8,-5.86 8,-10.91V5L12,2z" />
+    <path
+        android:fillColor="#0C0A09"
+        android:pathData="M10.5,14.5l-2.5,-2.5l1.41,-1.41L10.5,11.67l4.09,-4.08L16,9L10.5,14.5z" />
+</vector>
+
+
+================================================================================
+FILE: wear\src\main\res\layout\activity_wear_main.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0C0A09"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:text="@string/wear_app_name"
+        android:textColor="#10B981"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvWearStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="monospace"
+        android:text="READY"
+        android:textColor="#F5F5F4"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvWearHr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="monospace"
+        android:text="HR: -- BPM"
+        android:textColor="#F43F5E"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/btnWearToggle"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#10B981"
+        android:fontFamily="monospace"
+        android:text="@string/wear_btn_start"
+        android:textColor="#0C0A09"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
+
+
+================================================================================
+FILE: wear\src\main\res\values\strings.xml
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_app_name">ArmyReadyGo</string>
+    <string name="wear_btn_start">Start Run</string>
+    <string name="wear_btn_stop">Stop Run</string>
+</resources>
+
+

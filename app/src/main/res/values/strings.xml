@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ArmyReadyGo</string>
+    <string name="subtitle_dashboard">AFT Running Coach &amp; 2-Mile PT Test Simulator</string>
+    <string name="btn_start_pt_test">Start 2-Mile PT Test</string>
+    <string name="btn_start_workout">Start Training Workout</string>
+    <string name="btn_settings">Profile &amp; Settings</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_save_settings">Save to SQLite</string>
+    <string name="title_pt_test">Official AFT 2-Mile PT Test</string>
+    <string name="title_workout">Interval Training Runner</string>
+    <string name="title_settings">Profile &amp; App Settings</string>
+</resources>

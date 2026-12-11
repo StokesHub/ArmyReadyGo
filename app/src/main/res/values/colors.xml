@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="arg_bg_dark">#0C0A09</color>
+    <color name="arg_surface">#1C1917</color>
+    <color name="arg_surface_border">#292524</color>
+    <color name="arg_emerald">#10B981</color>
+    <color name="arg_emerald_dark">#065F46</color>
+    <color name="arg_amber">#F59E0B</color>
+    <color name="arg_rose">#F43F5E</color>
+    <color name="arg_text_primary">#F5F5F4</color>
+    <color name="arg_text_secondary">#A8A29E</color>
+</resources>

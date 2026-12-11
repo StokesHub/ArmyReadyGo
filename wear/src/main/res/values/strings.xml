@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_app_name">ArmyReadyGo</string>
+    <string name="wear_btn_start">Start Run</string>
+    <string name="wear_btn_stop">Stop Run</string>
+</resources>
